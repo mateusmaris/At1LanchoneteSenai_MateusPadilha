@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete</title>
+    <link rel="stylesheet" href="_css/style.css">
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Produto</th>
+            <th>Preço (R$)</th>
+        </tr>
+        <tr>
+            <td>Coxinha</td>
+            <td>7</td>
+        </tr>
+        <tr>
+            <td>Suco Natural</td>
+            <td>6</td>
+        </tr>
+        <tr>
+            <td>Pão de Queijo</td>
+            <td>3.5</td>
+        </tr>
+    </table>
+    <script>
+            let precoCoxinha = 7;
+            let precoSuco = 6;
+            let precoPaoQueijo = 3.5;
+
+        function calculaSubtotal(preco, qtd) {
+            return preco * qtd;
+        }
+        function aplicaDesconto(valor, percentual) {
+            return valor - (valor * percentual / 100);
+        }
+        function calculaTroco(valorPago, valorTotal) {
+            return valorPago - valorTotal;
+        }
+        function pulaLinha() {
+            document.write("<br>" + "<br>");
+        }
+        function mostra(frase) {
+            document.write(frase);
+            pulaLinha();
+        }
+
+        let nomeCliente = prompt("Qual é o nome do cliente?");
+        
+        let qtdCoxinha = prompt(nomeCliente + ", Quantas coxinhas você quer?");
+        let qtdSuco = prompt(nomeCliente + ", Quantos sucos você quer?");
+        let qtdPaoQueijo = prompt(nomeCliente + ", Quantos Pães de queijo você quer?");
+
+        let subtotalCoxinha = calculaSubtotal(precoCoxinha, qtdCoxinha);
+        let subtotalSuco = calculaSubtotal(precoSuco, qtdSuco);
+        let subtotalPaoQueijo = calculaSubtotal(precoPaoQueijo, qtdPaoQueijo);
+
+        let total = subtotalCoxinha + subtotalSuco + subtotalPaoQueijo;
+
+        totalComDesconto = aplicaDesconto(total, 20);
+
+        let valorPago = prompt(nomeCliente + ", o total com desconto é " + totalComDesconto + ". Quanto você vai pagar?");
+
+        troco = calculaTroco(valorPago, totalComDesconto);
+        
+        mostra("Pedido de " + nomeCliente);
+        mostra("Coxinhas: R$ " + subtotalCoxinha);
+        mostra("Sucos: R$ " + subtotalSuco);
+        mostra("Pães de queijo: R$ " + subtotalPaoQueijo);
+        mostra("Total do pedido: R$ " + total);
+        mostra("Total com 20% de desconto: R$ " + totalComDesconto);
+        mostra("Valor pago: R$ " + valorPago);
+        mostra("Troco: R$ " + troco);
+    </script>
+</body>
+</html>
